@@ -82,9 +82,12 @@ node run.mjs
 4. **A delegate whose ERC-1271 check is `ecrecover(hash, sig) == address(this)` stops validating
    once the account is `0xef0101`** (PQ-20 in the census). A wallet has to change that logic when
    it disables ECDSA.
-5. **A fixed 3000 gas stipend to `ecrecover` fails for every valid signature,** including one from
-   an account that never migrated: a successful recovery now costs 3200 gas warm or 6100 cold. The
-   same call returns the signer on mainnet today (PQ-14).
+5. **A fixed 3000 gas stipend to `ecrecover` fails for every valid signature on the devnet,**
+   including one from an account that never migrated: at the devnet's EIP-8151 commit (`78597b80`)
+   a successful recovery costs 3200 gas warm or 6100 cold. The same call returns the signer on
+   mainnet today (PQ-14). EIP-8151 has since lowered the base cost (`aa898f9d`) so that a warm
+   recovery costs exactly 3000 gas: a fixed stipend then works when the signer is warm, for example
+   through an access list, and still fails when it is cold.
 
 ## Limitations
 
