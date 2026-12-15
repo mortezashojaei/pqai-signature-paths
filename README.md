@@ -5,8 +5,9 @@ authorization under the Hegotá proposals?
 
 A migrated account holds an ECDSA-disabled delegation (EIP-7851, `0xef0101 || delegate`), and
 `ecrecover` no longer returns an address whose code is neither empty nor an EIP-7702 delegation
-indicator, unless that account vouches for the exact input (EIP-8151). This repository runs ERC-2612, ERC-3009 and Permit2 flows, submitted by a
-relayer, against a devnet that implements both EIPs, and records which ones still settle.
+indicator, unless that account vouches for the exact input (EIP-8151). This repository runs
+ERC-2612, ERC-3009 and Permit2 flows, submitted by a relayer, against a devnet that implements both
+EIPs, and records which ones still settle.
 
 Results from the latest run are in [`RESULTS.md`](RESULTS.md).
 
@@ -74,8 +75,10 @@ node run.mjs
    digest does not help (control row). When a relayer submits the call, the payer's code does not
    run unless the wallet exposes an entrypoint the relayer can call.
 3. **Paths that route accounts with code to ERC-1271 keep working** when the wallet's
-   `isValidSignature` accepts its new signature: Circle FiatToken v2.2-style ERC-3009 on either
-   overload, and Permit2. On these paths, ECDSA signatures from the old key stop counting.
+   `isValidSignature` accepts its new signature: Circle FiatToken v2.2-style ERC-3009 and Permit2.
+   Circle routes both overloads to ERC-1271, but only the `bytes` overload can carry a post-quantum
+   signature; the wallet signature was tested through `bytes`. On these paths, ECDSA signatures
+   from the old key stop counting.
 4. **A delegate whose ERC-1271 check is `ecrecover(hash, sig) == address(this)` stops validating
    once the account is `0xef0101`** (PQ-20 in the census). A wallet has to change that logic when
    it disables ECDSA.
