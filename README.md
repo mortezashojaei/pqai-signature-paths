@@ -60,9 +60,26 @@ npm install
 node run.mjs
 ```
 
-`node run.mjs <rpc-url>` targets another endpoint, for example another client on the same devnet.
-`MAINNET_RPC` sets the mainnet endpoint used for the Permit2 code and the gas comparison (default:
-`https://ethereum-rpc.publicnode.com`).
+`node run.mjs <rpc-url>` targets another endpoint. `MAINNET_RPC` sets the mainnet endpoint used for
+the Permit2 code and the gas comparison (default: `https://ethereum-rpc.publicnode.com`).
+
+The public devnet RPC is a proxy over several clients. Set `RPC_UPSTREAM` to pin one, for example
+`RPC_UPSTREAM='*geth*' node run.mjs`.
+
+## Clients
+
+On 2026-12-16 every case gave the same result on six clients, each pinned with `RPC_UPSTREAM`:
+
+| Client | Version |
+|---|---|
+| Erigon | `erigon/3.10.0-dev-5b0d880c` |
+| Geth | `Geth/v1.17.12-unstable-cdc57cb5-20261215` |
+| Reth | `reth/v2.12.1-0799c5a` |
+| Nethermind | `Nethermind/v2.4.0-preview+21bb37f3` |
+| Besu | `besu/v26.12-develop-fb840c4` |
+| ethrex | `ethrex/v33.0.0-hegota-devnet-0-0972f6ab` |
+
+Nimbus is not listed: its RPC ignores `eth_call` state overrides, so these cases cannot run on it.
 
 ## Findings
 
@@ -96,8 +113,8 @@ node run.mjs
   signature over the request before it vouches. The repository tests signature routing, not
   post-quantum cryptography.
 - `CircleStyle3009Token` reproduces Circle's verification logic. It is not Circle's bytecode.
-- Results come from the client behind the public devnet RPC (Erigon). Runs against other clients
-  are welcome.
+- The proxy behind the public RPC can serve a cached answer from another client for an identical
+  request. Each run signs with a fresh deadline, so its requests differ from earlier runs.
 - Devnet specs change between releases. `RESULTS.md` records the client version and block of each
   run.
 

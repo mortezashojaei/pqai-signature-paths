@@ -27,7 +27,12 @@ import { privateKeyToAccount } from "viem/accounts";
 const DEVNET_RPC = process.argv[2] ?? "https://rpc.hegota-devnet-0.ethpandaops.io";
 const MAINNET_RPC = process.env.MAINNET_RPC ?? "https://ethereum-rpc.publicnode.com";
 
-const devnet = createPublicClient({ transport: http(DEVNET_RPC) });
+// The public devnet RPC is a proxy over several clients. RPC_UPSTREAM (for example "*geth*")
+// pins every request to one client through the proxy's X-ERPC-Use-Upstream header.
+const UPSTREAM = process.env.RPC_UPSTREAM;
+const devnet = createPublicClient({
+  transport: http(DEVNET_RPC, UPSTREAM ? { fetchOptions: { headers: { "X-ERPC-Use-Upstream": UPSTREAM } } } : {}),
+});
 const mainnet = createPublicClient({ transport: http(MAINNET_RPC) });
 
 // Public Foundry/Anvil development keys #0 and #1. Never use them for real funds.

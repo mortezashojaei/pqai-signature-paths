@@ -4,9 +4,9 @@
 |---|---|
 | RPC | https://rpc.hegota-devnet-0.ethpandaops.io |
 | Chain id | 705632405 |
-| Client | `erigon/3.10.0-dev-d9af3c5e/linux-amd64/go1.27.5` |
-| Block | 4287 |
-| Run at | 2026-12-15T01:39:42.495Z |
+| Client | `ethrex/v33.0.0-hegota-devnet-0-0972f6abe56973b7289955389346fa4cb6d45eec/x86_64-unknown-linux-gnu/rustc-v1.102.0-nightly` |
+| Block | 17718 |
+| Run at | 2026-12-16T22:32:28.200Z |
 
 The relayer (`0x70997970C51812dc3A010C7d01b50e0d17dc79C8`) is the sender of every call. The payer is `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`.
 "n/a" marks a combination where the payer cannot produce that input: only the PQ wallet accepts wallet
